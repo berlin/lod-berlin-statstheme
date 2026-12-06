@@ -3,7 +3,7 @@
 {% set type_icon = 'eye' %}
 {% set obs_set = node | rdf_inverse_property(CUBE.observation) | first %}
 {% set cube = obs_set | rdf_inverse_property(CUBE.observationSet) | first %}
-{% set statements = node | statements_as_subject() %}
+{% set predicates = node | predicates_from_subject()  %}
 
 {% block breadcrumbs_below_dataset %}
   <li class="breadcrumb-item">
@@ -24,18 +24,12 @@
 
 {% block info_table_content %}
   {{ super() }}
-  {% for s, p, o in statements %}
-    {% if p != RDF.type %}
-      <tr>
-        <td>{{ helper.prefix_link(p) }}</td>
-        <td>
-          {% if o | is_iri %}
-            {{ helper.prefix_link(o) }}
-          {% else %}
-            {{ o }}
-          {% endif %}
-        </td>
-      </tr>
+  {% for p in dimensions %}
+    {{ helper.table_content_row(node, p) }}
+  {% endfor %}
+  {% for p in predicates | sort %}
+    {% if p != RDF.type and p not in dimensions %}
+      {{ helper.table_content_row(node, p) }}
     {% endif %}
   {% endfor %}
 {% endblock info_table_content %}
