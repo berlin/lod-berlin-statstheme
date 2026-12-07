@@ -27,11 +27,11 @@
 {% block info_table_content %}
   {{ super() }}
   {% for p in dimensions %}
-    {{ helper.table_content_row(node, p) }}
+    {{ helper.table_content_row(node, p, p in always_show_uri) }}
   {% endfor %}
   {% for p in predicates | sort %}
     {% if p != RDF.type and p not in dimensions %}
-      {{ helper.table_content_row(node, p) }}
+      {{ helper.table_content_row(node, p, p in always_show_uri) }}
     {% endif %}
   {% endfor %}
 {% endblock info_table_content %}
