@@ -1,8 +1,22 @@
+{#
+  Render a cube:ObservationSet
+
+  By default, lists all observations belonging to the observation set
+  sorted by URI. Link text is also the URI (or CURIE).
+
+  If you want to  sort differently or have a more meaningful link text,
+  extend the template and define observation_query, then overwrite
+  block observation_list.
+ #}
 {% extends 'berlin.lod.basetheme/base.html.jinja' %}
 
 {% set type_icon = 'grid-3x3-gap-fill' %}
 {% set cube = node | rdf_inverse_property(CUBE.observationSet) | first %}
-{% set observations = node | rdf_property(CUBE.observation) | sort %}
+{% if observation_query %}
+  {% set observation_results = node | sparql_query(observation_query) %}
+{% else %}
+  {% set observations = node | rdf_property(CUBE.observation) | sort %}
+{% endif %}
 
 {% block breadcrumbs_below_dataset %}
   <li class="breadcrumb-item">
