@@ -4,29 +4,16 @@
 {% set cube = node | rdf_inverse_property(CUBE.observationSet) | first %}
 {% set observations = node | rdf_property(CUBE.observation) | sort %}
 
-{% block breadcrumbs %}
-  <div class="row breadcrumbs">
-    <div class="col-12">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="{{ resource_prefix | relative_uri }}">
-              {{ dataset_breadcrumb }}
-            </a>
-          </li>
-          <li class="breadcrumb-item">
-            <a href="{{ cube | relative_uri }}">
-              {{ cube | title_any(languages=['de']) }}
-            </a>
-          </li>
-          <li class="breadcrumb-item">
-            {{ self.title() }}
-          </li>
-        </ol>
-      </nav>
-    </div>
-  </div>
-{% endblock breadcrumbs %}
+{% block breadcrumbs_below_dataset %}
+  <li class="breadcrumb-item">
+    <a href="{{ cube | relative_uri }}">
+      {{ cube | title_any(languages=['de']) }}
+    </a>
+  </li>
+  <li class="breadcrumb-item">
+    {{ self.title() }}
+  </li>
+{% endblock breadcrumbs_below_dataset %}
 
 {% block info_table_content %}
   {{ super() }}
