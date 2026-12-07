@@ -16,9 +16,11 @@
       {{ obs_set | title_any(languages=['de']) }}
     </a>
   </li>
-  <li class="breadcrumb-item">
-    {{ self.title() }}
-  </li>
+  {% block breadcrumb_self %}
+    <li class="breadcrumb-item">
+      {{ self.title() }}
+    </li>
+  {% endblock breadcrumb_self %}
 {% endblock breadcrumbs_below_dataset %}
 
 
