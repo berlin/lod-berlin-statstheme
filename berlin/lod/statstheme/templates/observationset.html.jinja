@@ -17,15 +17,17 @@
 
 {% block info_table_content %}
   {{ super() }}
-  {% for obs in observations %}
-    <tr>
-      <td>Observation</td>
-      <td>
-        <a href="{{ obs | relative_uri }}">
-          {% set obs_local_name = helper.prefix_label(obs) %}
-          {{ obs | title_any(['de', 'en'], obs_local_name) }}
-        </a>
-      </td>
-    </tr>
-  {% endfor %}
+  {% block observation_list %}
+    {% for obs in observations %}
+      <tr>
+        <td>Observation</td>
+        <td>
+          <a href="{{ obs | relative_uri }}">
+            {% set obs_local_name = helper.prefix_label(obs) %}
+            {{ obs | title_any(['de', 'en'], obs_local_name) }}
+          </a>
+        </td>
+      </tr>
+    {% endfor %}
+  {% endblock observation_list %}
 {% endblock info_table_content %}
